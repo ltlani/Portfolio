@@ -1,6 +1,6 @@
 import {useRef, useState, type KeyboardEvent} from 'react';
 import {ArrowLeft, ArrowRight, Icon} from '@/components/quartz/icon';
-import {reviewRows, verbaDiscordReviews, type Review, type ReviewRow} from './feedback';
+import {reviewRows, type Review, type ReviewRow} from './feedback';
 import './testimonials.css';
 
 function ReviewBody({author, portrait, href, context, text, linkLabel}: Review) {
@@ -92,7 +92,6 @@ export function Testimonials() {
       <header className="reviews-heading">
         <h2 className="section-title" id="reviews-title">In their <br/>words.</h2>
         <p id="reviews-description">A client’s first impression, replies to my tutorials, and notes from people using Verba.</p>
-        <a className="community-reviews-link" href={verbaDiscordReviews} target="_blank" rel="noreferrer">More reviews in the Verba Discord <span aria-hidden="true">↗</span></a>
       </header>
       <div className="feedback-strips">
         {reviewRows.map(row => row.entries.length === 1

@@ -14,7 +14,6 @@
 .reviews-heading {grid-area:heading; text-align:right}
 .reviews-heading h2 {font-size:clamp(54px, 6.25vw, 98px); line-height:.94}
 .reviews-heading p {max-width:28ch; margin:22px 0 0 auto; color:var(--secondary); font-size:clamp(16px,1.3vw,20px); line-height:1.55}
-.community-reviews-link {display:inline-flex; align-items:center; gap:5px; min-height:44px; margin-top:7px; color:var(--action); font-size:14px; text-decoration:underline; text-underline-offset:4px}
 .feedback-strips {grid-area:strips; min-width:0}
 .feedback-strip {min-width:0; padding:8px 0 20px}
 .feedback-strip + .feedback-strip {border-top:1px solid var(--hairline)}

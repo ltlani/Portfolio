@@ -14,8 +14,6 @@ The tutorial comments appeared on Ouadie’s `ltlani` YouTube channel. The Reddi
 | u/xXG0DLessXx | Reply about a Verba character on Discord | [Reddit comment](https://www.reddit.com/r/jailbreak_/comments/1pru0br/comment/o2k8t02/) |
 | u/LionFireGreen | How they built Undertale-themed Discord bots | [Reddit comment](https://www.reddit.com/r/Undertale/comments/1svhy7q/comment/oi8btbk/) |
 
-Community members also post feedback in the [Verba Discord reviews channel](https://discord.com/channels/1387134759049629777/1387134760484339741). The site links to the channel so members can read reviews in context. Discord controls access. [Server invitation](https://discord.gg/verba)
-
 ## Interaction
 
 The client response stays in place. Readers can swipe a multi-entry row or use its previous and next buttons. Focusing a row enables Left, Right, Home and End. With reduced motion, navigation is immediate. [Content and links](../../src/feedback.ts)

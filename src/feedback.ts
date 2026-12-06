@@ -15,8 +15,6 @@ export type ReviewRow = {
   entries: Review[];
 };
 
-export const verbaDiscordReviews = 'https://discord.com/channels/1387134759049629777/1387134760484339741';
-
 export const reviewRows: ReviewRow[] = [
   {
     id: 'client', label: 'Client work',
