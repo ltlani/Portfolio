@@ -1,0 +1,4 @@
+:root {
+  --surface-page: white;
+  --space-4: 16px;
+}

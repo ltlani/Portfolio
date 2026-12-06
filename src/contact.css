@@ -1,0 +1,165 @@
+.contact {
+  --footer-paper: #f3f6fa;
+  --footer-muted: #b6c4d2;
+  background: var(--footer);
+  color: var(--footer-paper);
+  position: relative;
+  overflow: clip;
+}
+
+/* A continuous, shallow crown with its apex at the middle of the film. */
+.contact-crown {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(9px, 2.75vw, 72px);
+  pointer-events: none;
+  fill: var(--page);
+}
+
+.contact-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(510px, 47vw, 780px);
+  padding: clamp(70px, 6vw, 108px) 20px;
+  overflow: hidden;
+  text-align: center;
+}
+.contact-film, .contact-film::after, .contact-film picture,
+.contact-film img, .contact-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.contact-film {
+  z-index: -1;
+  pointer-events: none;
+  background: var(--footer);
+}
+.contact-film img, .contact-film video {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.contact-film video { opacity: 0; }
+.contact-film video[data-playing] { opacity: 1; }
+.contact-film::after {
+  content: "";
+  background:
+    linear-gradient(180deg, rgb(8 15 28 / .06), rgb(8 15 28 / .10) 60%, var(--footer) 100%);
+}
+.contact-copy { position: relative; }
+.contact-copy h2 {
+  font: 645 clamp(70px, 8.3vw, 136px)/.87 var(--display);
+  letter-spacing: -.05em;
+  color: #fff;
+}
+.contact-copy p {
+  margin: clamp(21px, 2.2vw, 32px) auto 13px;
+  font-size: clamp(16px, 1.24vw, 20px);
+  line-height: 1.55;
+}
+.email-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.email-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 570;
+  font-size: clamp(17px, 1.5vw, 24px);
+  letter-spacing: -.025em;
+  text-decoration: underline;
+  text-decoration-color: rgb(234 243 252 / .68);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+.email-row button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  color: var(--footer-muted);
+}
+.email-row button svg { width: 18px; height: 18px; }
+.copy-result {
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto;
+  color: var(--footer-paper);
+  font-size: 13px;
+}
+.contact a:focus-visible, .contact button:focus-visible { outline-color: #fff; }
+
+.profiles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3.2vw, 50px);
+  padding: 8px 16px 14px;
+}
+.profiles a {
+  display: inline-flex;
+  gap: 8px;
+  min-height: 44px;
+  align-items: center;
+  color: var(--footer-paper);
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.profile-symbol { display: grid; place-items: center; }
+.profile-symbol svg { width: 17px; height: 17px; }
+.footer-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 clamp(16px, 2.2vw, 32px);
+  width: min(calc(100% - 32px), 1032px);
+  margin-inline: auto;
+  border-top: 1px solid rgb(201 215 228 / .25);
+  padding: 7px 0 max(env(safe-area-inset-bottom), 18px);
+  color: var(--footer-muted);
+  font-size: 13px;
+}
+.footer-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--footer-paper);
+}
+@media (hover: hover) {
+  .email-row a:hover { text-decoration-color: #fff; }
+  .email-row button:hover { color: #fff; }
+  .profiles a:hover, .footer-line a:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (min-width: 2200px) {
+  .contact-scene { min-height: max(780px, 22.25vw); }
+}
+@media (min-width: 681px) and (max-width: 760px) {
+  .contact-scene { min-height: clamp(395px, 68vw, 510px); }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .contact-copy h2 { font-size: clamp(56px, 8.6vw, 75px); }
+  .contact-copy p { max-width: 42vw; }
+}
+@media (max-width: 680px) {
+  .contact-scene { min-height: clamp(min(620px, 192vw), max(83svh, 124vw), min(860px, 192vw)); padding: 74px 17px 80px; }
+  .contact-copy h2 { font-size: clamp(65px, 16.8vw, 89px); }
+  .contact-film::after {
+    background: linear-gradient(180deg, transparent 11%, rgb(8 15 28 / .26) 27%, rgb(8 15 28 / .70) 43%, rgb(8 15 28 / .63) 62%, rgb(8 15 28 / .06) 78%, rgb(8 15 28 / .14) 89%, var(--footer) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-film video { display: none; }
+}

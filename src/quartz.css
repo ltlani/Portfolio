@@ -1,0 +1,4 @@
+/* Dedicated Quartz entry. Its registry source paths assume components/ at root;
+   this Vite application lives under src/, so include the actual app sources. */
+@import "./components/quartz/styles.css";
+@source "./";

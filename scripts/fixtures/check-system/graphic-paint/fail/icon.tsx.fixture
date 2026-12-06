@@ -1,0 +1,1 @@
+export const Icon = () => <svg><path fill="#132435" /></svg>;

@@ -1,0 +1,1 @@
+export const Card = () => <a href="/project" className="thumbnail colour">Project preview</a>;

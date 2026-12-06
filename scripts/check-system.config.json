@@ -1,0 +1,34 @@
+{
+  "include": [
+    "src"
+  ],
+  "tokenSources": [
+    "src/studio-tokens.css",
+    "src/components/quartz/tokens.css",
+    "src/components/quartz/styles.css"
+  ],
+  "uiDir": "src/components/quartz/ui",
+  "buttonFile": "src/components/studio/StudioAction.tsx",
+  "aliases": {
+    "@/": "src/"
+  },
+  "registry": "registry.json",
+  "driftList": "scripts/ui-drift.tsv",
+  "allowlist": "scripts/check-allowlist.json",
+  "rulesOff": [
+    "rule/doubled-utility",
+    "trap/native-control"
+  ],
+  "projectLint": false,
+  "graphicPaintFiles": ["src/components/studio/StudioObject.tsx"],
+  "sharedTokens": ["--paper", "--paper-bright", "--ink", "--muted", "--line", "--line-strong", "--copper", "--copper-text", "--copper-soft", "--cobalt", "--cobalt-dark", "--night", "--night-muted", "--night-line", "--white", "--contact-paper", "--contact-line", "--night-accent", "--console-surface"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".design-system",
+    ".ui-review",
+    "scripts",
+    "src/lib/quartz/lint"
+  ]
+}

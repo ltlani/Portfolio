@@ -1,0 +1,18 @@
+@font-face { font-family: 'Bricolage'; src: url('/assets/studio/bricolage-grotesque-latin.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/assets/studio/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+:root {
+  --paper: #f3efe5; --paper-bright: #faf7ef; --ink: #242927; --muted: #65665c; --line: #d3cfc3; --line-strong: #aaa99d;
+  --copper: #db5b32; --copper-text: #a93c1a; --copper-soft: #edd7c4; --cobalt: #3255d4; --cobalt-dark: #233d9b; --night: #1d292f; --night-muted: #a5b5b8; --night-line: #435257; --white: #fffdf6;
+  --font-display: 'Bricolage', 'Arial', sans-serif; --font-body: 'DM Sans', 'Arial', sans-serif;
+  --text-micro: .625rem; --text-caption: .75rem; --text-small: .8125rem; --text-label: .875rem; --text-body: 1rem; --text-lead: 1.25rem;
+  --text-symbol: 2rem; --text-cross: 1.75rem; --text-name: clamp(4.5rem, 7.8vw, 7.625rem); --text-name-tablet: clamp(4rem, 8.5vw, 5.5rem); --text-name-mobile: clamp(4.125rem, 18.5vw, 7rem); --text-summary: clamp(1.375rem, 2.2vw, 2rem); --text-summary-mobile: 1.5rem;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.25rem; --s6: 1.5rem; --s8: 2rem; --s10: 2.5rem; --s12: 3rem; --s16: 4rem; --s20: 5rem; --s24: 6rem; --s32: 8rem;
+  --radius-small: .375rem; --radius-medium: 1rem; --radius-large: 1.75rem; --radius-pill: 100vmax; --hairline: 1px; --focus-width: 3px;
+  --max-width: 1380px; --gutter: clamp(1.25rem, 5vw, 5.5rem); --duration-fast: 180ms; --duration: 380ms; --ease: cubic-bezier(.22,1,.36,1);
+  --shadow-object: 0 40px 70px -35px #25282140; --shadow-button: 0 4px 0 #111b18; --shadow-paper: 0 14px 35px #23292318;
+  --header-height: 6.25rem; --header-height-mobile: 5rem; --brand-size: 2.5rem; --touch-target: 2.75rem; --control-height: 3.25rem; --tab-height: 3rem; --caption-height: 5.375rem; --status-size: .375rem; --active-line: .125rem; --orbit-size: 75rem; --art-perspective: 1100px; --art-shadow-blur: 1.75rem; --art-duration: 650ms; --motion-lift: -.1875rem; --motion-press: .125rem;
+  --text-heading: clamp(2.25rem, 3.5vw, 3.5rem); --text-panel: clamp(1.875rem, 3vw, 2.75rem); --text-project: 1.375rem; --text-contact: clamp(5.5rem, 15vw, 14rem); --text-email: clamp(1.25rem, 3vw, 2.625rem); --text-about: 1.1875rem;
+  --contact-paper: #e8b28e; --contact-line: #b67e58; --night-accent: #eda97f; --console-surface: #25343a; --console-shadow: inset 0 1px 0 #ffffff0d, 0 12px 30px #121d2420;
+  --section-space: clamp(4.5rem, 7vw, 7rem); --paper-turn: -3deg; --paper-return: -1deg; --print-max: 33rem; --print-border: .5rem; --clip-width: 1.25rem; --clip-height: 4.5rem; --clip-border: .1875rem; --heading-max: 20ch; --body-max: 52ch; --panel-height: 27rem; --project-thumbnail-width: 10.5rem; --project-thumbnail-height: 8.5rem; --project-thumbnail-mobile: 5.75rem; --project-media-radius: .5rem;
+  --project-media-tablet-height: 6.875rem; --project-media-mobile-height: 5.625rem; --text-contact-mobile: clamp(3.75rem, 18vw, 5rem); --text-contact-arrow-mobile: clamp(2.5rem, 11vw, 3rem);
+}

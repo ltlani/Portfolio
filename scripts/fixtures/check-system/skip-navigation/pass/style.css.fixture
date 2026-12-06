@@ -1,0 +1,1 @@
+.skip-link { background: var(--surface-page); padding: var(--space-4); }

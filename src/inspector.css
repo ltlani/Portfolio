@@ -1,0 +1,307 @@
+.media-inspector-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(18 36 58 / 43%);
+  transition: opacity 180ms ease-out;
+}
+
+.media-inspector-scrim[data-starting-style],
+.media-inspector-scrim[data-ending-style] {
+  opacity: 0;
+}
+
+.media-inspector {
+  --inspector-paper: #fcfcfa;
+  --inspector-ink: #12243a;
+  --inspector-detail: #495c70;
+  --inspector-action: #234f87;
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 21;
+  width: min(45rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100svh - 2rem);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  color-scheme: light;
+  color: var(--inspector-ink);
+  background: var(--inspector-paper);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 16px 70px rgb(18 36 58 / 19%);
+  transform: translate(-50%, -50%);
+  transition: opacity 160ms ease-out, transform 220ms cubic-bezier(.2,.72,.23,1);
+}
+
+.media-inspector[data-starting-style],
+.media-inspector[data-ending-style] {
+  opacity: 0;
+  transform: translate(calc(-50% + var(--inspector-x)), calc(-50% + var(--inspector-y))) scale(.985);
+}
+
+.media-inspector__content {
+  display: grid;
+  padding: clamp(2.5rem, 5vw, 3.25rem) clamp(1.25rem, 5vw, 3rem) clamp(1.6rem, 4vw, 2.5rem);
+  gap: 1.25rem;
+}
+
+.media-inspector .media-inspector__title {
+  margin: 0;
+  color: var(--inspector-ink);
+  font-family: var(--display, Urbanist, sans-serif);
+  font-size: clamp(2rem, 5vw, 3.15rem);
+  font-weight: 720;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.media-inspector .media-inspector__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  color: var(--inspector-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.media-inspector .media-inspector__close:is(:hover, :focus, :active) {
+  background: transparent;
+  box-shadow: none;
+}
+.media-inspector__close span {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.media-inspector__close span::before,
+.media-inspector__close span::after {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  content: '';
+  transform: rotate(45deg);
+}
+.media-inspector__close span::after { transform: rotate(-45deg); }
+.media-inspector :is(button, a):focus-visible {
+  outline: 2px solid var(--inspector-action);
+  outline-offset: 3px;
+}
+.media-inspector .media-inspector__close:focus-visible { outline-offset: -6px; }
+
+.media-inspector__product {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+}
+.media-inspector__product img,
+.media-inspector__cad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.media-inspector__product figcaption {
+  text-align: center;
+  color: var(--inspector-detail);
+  font-size: .79rem;
+  line-height: 1.4;
+}
+
+.media-inspector__copy {
+  margin-inline: auto;
+  max-width: 53ch;
+  text-align: center;
+}
+.media-inspector__copy p {
+  margin: 0;
+  color: var(--inspector-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.media-inspector__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  margin-top: .8rem;
+  padding-block: .2rem;
+  color: var(--inspector-action);
+  font-size: .925rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.media-inspector__views {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.media-inspector__cad { order: -1; }
+.media-inspector__cad[data-ending-style] { display: none; }
+.media-inspector__cad img { margin-inline: auto; }
+.media-inspector__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: .25rem auto 0;
+}
+.media-inspector__tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 .1rem;
+  color: var(--inspector-detail);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+}
+.media-inspector__tabs button[aria-selected="true"] {
+  color: var(--inspector-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .44em;
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 650px) {
+  .media-inspector[data-object="robot"] { width: min(48rem, calc(100vw - 3rem)); }
+  .media-inspector[data-object="robot"] .media-inspector__content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'media title' 'media copy';
+    align-content: center;
+    column-gap: clamp(1.5rem, 4vw, 2.5rem);
+    row-gap: 1.05rem;
+    padding: 2.6rem 2.4rem 1.6rem;
+  }
+  .media-inspector[data-object="robot"] .media-inspector__title {
+    grid-area: title;
+    align-self: end;
+    }
+  .media-inspector__views { grid-area: media; }
+  .media-inspector[data-object="robot"] .media-inspector__copy {
+    grid-area: copy;
+    align-self: start;
+      margin: 0;
+  }
+}
+
+@media (max-width: 649px) {
+  .media-inspector { width: min(31rem, calc(100vw - 1.5rem)); }
+  .media-inspector__content { gap: 1.05rem; padding-top: 2.9rem; }
+  .media-inspector__cad img { width: min(100%, 29svh, 15.5rem); }
+  .media-inspector__tabs { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-inspector, .media-inspector-scrim { transition: none; }
+}
+@media (min-width: 650px) and (max-height: 480px) {
+  .media-inspector[data-object="robot"] .media-inspector__content {
+    padding-top: 1.6rem;
+    padding-bottom: 1rem;
+  }
+  .media-inspector__cad img { width: min(100%, 53svh); }
+}
+
+.media-inspector__full-image {
+  display: grid;
+  gap: .45rem;
+  color: var(--inspector-action);
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.media-inspector__enlarge {
+  justify-self: end;
+  font-size: .79rem;
+  line-height: 1.4;
+}
+.media-inspector__full-image:hover .media-inspector__enlarge {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.media-inspector__capture {
+  display: block;
+  background: #17191c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.media-inspector__capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.media-inspector__product-panel[data-ending-style] { display: none; }
+.media-inspector__product-panel .media-inspector__capture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin-top: .5rem;
+}
+.media-inspector__product-panel .media-inspector__capture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 650px) {
+  .media-inspector[data-object="server"] {
+    width: min(64rem, 135svh, calc(100vw - 3rem));
+  }
+}
+@media (max-width: 649px) {
+  .media-inspector__tabs { column-gap: 1rem; }
+}
+
+.media-inspector[data-object="screen"] {
+  width: min(50rem, 97svh, calc(100vw - 2rem));
+}
+.media-inspector[data-object="screen"] .media-inspector__content {
+  gap: clamp(.55rem, 1.5svh, 1rem);
+  padding: clamp(1.6rem, 3.8svh, 2.25rem) clamp(1rem, 3vw, 2rem) clamp(1.25rem, 3svh, 1.75rem);
+}
+.media-inspector[data-object="screen"] .media-inspector__title {
+  font-size: clamp(2rem, 5svh, 2.6rem);
+}
+.media-inspector__screens { min-width: 0; }
+.media-inspector__screens .media-inspector__tabs { margin-top: 0; }
+.media-inspector__screens .media-inspector__capture { margin-top: .2rem; }
+.media-inspector[data-object="screen"] .media-inspector__copy p { line-height: 1.47; }
+.media-inspector[data-object="screen"] .media-inspector__link { margin-top: .5rem; }
+
+/* Short landscape screens can keep the image wide by moving the introduction beside it. */
+@media (min-width: 460px) and (max-height: 525px) and (orientation: landscape) {
+  .media-inspector[data-object="screen"] {
+    width: min(52rem, calc(100vw - 2rem));
+  }
+  .media-inspector[data-object="screen"] .media-inspector__content {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: 'media title' 'media copy';
+    align-content: center;
+    column-gap: clamp(.9rem, 3vw, 2rem);
+    row-gap: .5rem;
+    padding-block: 1.7rem 1.2rem;
+  }
+  .media-inspector__screens { grid-area: media; align-self: center; }
+  .media-inspector[data-object="screen"] .media-inspector__title { grid-area: title; align-self: end; }
+  .media-inspector[data-object="screen"] .media-inspector__copy { grid-area: copy; align-self: start; }
+}

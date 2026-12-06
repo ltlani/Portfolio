@@ -1,0 +1,8 @@
+{
+  "scan": ["src"],
+  "graphicPaintFiles": ["src/components/studio/StudioObject.tsx"],
+  "ignore": ["**/*.test.*", "**/*.stories.*", "src/components/quartz/**", "src/lib/quartz/**"],
+  "tokenFiles": ["src/studio-tokens.css", "src/components/quartz/tokens.css", "src/components/quartz/styles.css"],
+  "legacyImports": ["(?:^|/)dist/(?:app\\.js|style\\.css|fonts\\.css)$", "^@/components/legacy/"],
+  "systemImports": ["^@/components/studio/", "^\\./components/studio/", "^@base-ui/react/", "^@/components/quartz/", "^@/lib/quartz/"]
+}

@@ -1,0 +1,1 @@
+export const Art = () => <div><svg><defs><linearGradient id="art"><stop stopColor="#abc123" /></linearGradient></defs><path fill="#132435" stroke="white" /></svg></div>;

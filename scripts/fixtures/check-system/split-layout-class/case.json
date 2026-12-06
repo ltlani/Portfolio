@@ -1,0 +1,1 @@
+{"rule":"trap/link-as-button","config":{"tokenSources":["style.css"]},"expect":{"trap/link-as-button":1}}

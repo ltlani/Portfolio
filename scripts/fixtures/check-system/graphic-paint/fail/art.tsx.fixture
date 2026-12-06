@@ -1,0 +1,1 @@
+export const Art = () => <div style={{color:'#aabbcc'}}><svg><path fill="#132435" stroke="white" /></svg></div>;

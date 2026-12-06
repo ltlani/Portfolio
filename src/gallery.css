@@ -1,0 +1,106 @@
+.work {
+  --art-height: clamp(245px, 30vw, 405px);
+  --curve: clamp(10px, 1.15vw, 18px);
+  position: relative; text-align: center;
+  padding: clamp(55px, 6vw, 90px) clamp(18px, 3vw, 50px) clamp(78px, 8vw, 125px);
+}
+.project-anchor {position:absolute; top:0; width:1px; height:1px; pointer-events:none}
+.visually-hidden {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.gallery-tools {display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.2vw,20px); margin:clamp(16px,2vw,28px) auto clamp(12px,1.8vw,26px)}
+.project-index {display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 clamp(16px,2.1vw,36px)}
+.project-index button {min-height:44px; position:relative; padding:3px 0; font-size:clamp(14px,1.1vw,17px); font-weight:550; color:var(--secondary)}
+.project-index button::after {content:""; position:absolute; bottom:4px; left:0; right:0; height:1.5px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 180ms ease-out}
+.project-index button:is(:hover,[aria-selected=true]) {color:var(--ink)}
+.project-index button:is(:hover,[aria-selected=true])::after {transform:scaleX(1)}
+.project-index button:last-child {margin-left:5px}
+.gallery-reel {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr); align-items:center; column-gap:clamp(16px,3vw,58px); width:min(100%,1230px); margin:auto}
+.gallery-reel[hidden],.archive-panel[hidden],.archive-panel[data-ending-style] {display:none}
+.gallery-stage,.gallery-panel,.proof {min-width:0}
+.gallery-stage {display:grid; isolation:isolate}
+.gallery-reel {--travel:clamp(28px,6vw,88px); --enter-x:var(--travel); --exit-x:calc(var(--travel) * -.64); --enter-angle:3deg; --entry-mask:inset(0 0 0 100%); --exit-mask:inset(0 100% 0 0)}
+.gallery-reel[data-direction=previous] {--enter-x:calc(-1 * var(--travel)); --exit-x:calc(var(--travel) * .64); --enter-angle:-3deg; --entry-mask:inset(0 100% 0 0); --exit-mask:inset(0 0 0 100%)}
+/* Overlap the three prints so their tallest caption reserves space while the slideshow runs. */
+.gallery-panel {grid-area:1/1}
+.gallery-panel[hidden],.gallery-panel[inert] {display:block; visibility:hidden; pointer-events:none}
+.proof-toggle {position:relative; display:grid; justify-self:center; justify-items:center; width:min(100%,calc(var(--art-height) * var(--print-ratio))); padding:0; font:inherit; touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent}
+.proof {--print-ratio:var(--large-print-ratio); display:grid; align-content:center; min-height:calc(var(--art-height) + 44px)}
+.proof-visual,.proof-tilt,.proof-turn,.proof-face {display:grid; place-items:center}
+.proof-visual {position:relative; width:min(100%, calc(var(--art-height) * var(--print-ratio))); aspect-ratio:var(--print-ratio); perspective:1150px}
+.proof-tilt,.proof-turn,.proof-face {width:100%; height:100%}
+.proof-tilt,.proof-turn {position:relative; transform-style:preserve-3d}
+.proof-tilt {position:absolute; inset:0; transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); transition:transform 140ms ease-out}
+.proof-turn {transition:transform 640ms cubic-bezier(.33,.05,.18,1)}
+.proof[data-turned] .proof-turn {transform:rotateY(180deg)}
+.proof-face {position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; pointer-events:none}
+.proof-reverse {transform:rotateY(180deg)}
+.proof-face img,.neighbor-image img {
+  display:block; width:auto; height:auto; max-width:100%; max-height:var(--art-height);
+  border-radius:var(--curve);
+}
+.proof-face img {max-height:100%}
+.proof-face picture,.neighbor-image picture {display:contents}
+.turn-command,.neighbor-label {display:inline-flex; gap:7px; align-items:center; justify-content:center}
+.turn-command {min-height:44px; padding:0 12px; color:var(--action); font-size:14px; font-weight:550}
+.turn-command svg {transition:transform 280ms var(--ease)}
+.proof-toggle:hover .turn-command,.proof-toggle:focus-visible .turn-command {text-decoration:underline; text-underline-offset:4px}
+.proof-toggle:hover .turn-command svg {transform:rotate(-18deg)}
+.proof-toggle:focus-visible {outline:none}
+.proof-toggle:focus-visible .turn-command {outline:2px solid currentColor; outline-offset:0; border-radius:6px}
+.neighbor {display:grid; align-self:start; justify-items:center; padding:0; color:var(--secondary); gap:5px; min-width:0; margin-top:calc(var(--art-height) / 2 + 22px); translate:0 -50%}
+.neighbor-image {display:grid; place-items:center; width:100%; perspective:700px}
+.neighbor-image img {max-height:clamp(112px,13vw,178px); border-radius:calc(var(--curve)*.64); opacity:.72; transform:rotateY(var(--turn)); transition:opacity .2s,transform .28s var(--ease)}
+.neighbor-prev {--turn:10deg}
+.neighbor-next {--turn:-10deg}
+.neighbor:is(:hover,:focus-visible) img {opacity:1; transform:rotateY(0) translateY(-3px)}
+.neighbor-label {min-height:34px; font-size:13px; font-weight:540}
+.neighbor-label svg {flex:none}
+.work-caption {max-width:620px; margin:9px auto 0; color:var(--secondary); font-size:clamp(16px,1.15vw,19px); line-height:1.55; text-wrap:pretty}
+.work-caption .text-link {margin-top:7px; color:var(--ink); font-size:14px; overflow-wrap:anywhere}
+.project-archive {max-width:760px; margin:10px auto 0; text-align:left}
+.project-archive article {display:grid; grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr); gap:6px 25px; padding:22px 4px; border-bottom:1px solid var(--hairline)}
+.project-archive h3 {grid-row:span 2; align-self:center; font:660 clamp(20px,2vw,30px)/1.07 var(--display); letter-spacing:-.03em; margin:0}
+.project-archive p {font-size:15px; line-height:1.5; color:var(--secondary)}
+.project-archive a {width:fit-content; overflow-wrap:anywhere; color:var(--action); font-size:13px; text-decoration:underline; text-underline-offset:3px}
+@keyframes arrive-print {
+  from {clip-path:var(--entry-mask); transform:perspective(1100px) translateX(var(--enter-x)) rotateY(var(--enter-angle)) scale(.985)}
+  to {clip-path:inset(0); transform:none}
+}
+@keyframes depart-print {
+  from {visibility:visible; clip-path:inset(0); transform:none}
+  to {visibility:hidden; clip-path:var(--exit-mask); transform:translateX(var(--exit-x)) scale(.985)}
+}
+@keyframes settle-caption {from {opacity:0; transform:translateY(4px)} to {opacity:1; transform:none}}
+@keyframes unfold-copy {from {transform:perspective(950px) rotateX(7deg) translateY(12px)} to {transform:none}}
+@media (prefers-reduced-motion:no-preference) {
+  .gallery-panel[data-arriving] {z-index:1}
+  .gallery-panel[data-arriving] .proof-visual {animation:arrive-print 430ms cubic-bezier(.16,.76,.22,1) both}
+  .gallery-panel[data-arriving] .work-caption {animation:settle-caption 270ms 45ms ease-out both}
+  .gallery-panel[data-departing] .proof-visual {animation:depart-print 370ms cubic-bezier(.16,.76,.22,1) both}
+  @supports (animation-timeline:view()) {
+    .personal-intro,.work .section-title {animation:unfold-copy linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; transform-origin:50% 80%}
+  }
+}
+@media (max-width:760px) {
+  .work {--art-height:clamp(188px,40vw,265px)}
+  .gallery-reel {grid-template-columns: minmax(0,.6fr) minmax(0,3.8fr) minmax(0,.6fr); column-gap:clamp(8px,2vw,18px)}
+  .neighbor-label {font-size:12px}
+  .project-index {gap:0 18px}
+}
+@media (max-width:540px) {
+  .work {--art-height:clamp(206px,61vw,285px); padding:54px 18px 78px}
+  .gallery-tools {gap:6px; margin:19px auto 18px}
+  .project-index {gap:0 14px; text-wrap:nowrap}
+  .project-index button {font-size:13px}
+  .project-index button:last-child {margin-left:0}
+  .gallery-reel {display:block}
+  .proof {--print-ratio:var(--small-print-ratio,var(--large-print-ratio)); min-height:0}
+  .gallery-reel[hidden],.neighbor {display:none}
+  .work-caption {padding-inline:3px; margin-top:5px}
+  .project-archive article {display:block; padding:20px 5px}
+  .project-archive p {margin:8px 0 6px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .proof-tilt,.proof[data-turned] .proof-turn,.proof-reverse,.neighbor-image img,.neighbor:is(:hover,:focus-visible) img {transform:none}
+  .proof .proof-reverse,.proof[data-turned] .proof-face:first-child {visibility:hidden}
+  .gallery-panel:not([hidden]):not([inert]) .proof[data-turned] .proof-reverse {visibility:visible}
+}

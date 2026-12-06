@@ -1,0 +1,54 @@
+.reviews {
+  color: var(--ink);
+  padding: clamp(40px, 5vw, 78px) clamp(20px, 5vw, 88px) clamp(72px, 8vw, 120px);
+}
+.reviews-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "strips heading";
+  align-items: center;
+  gap: clamp(34px, 7vw, 118px);
+  width: min(100%, 1160px);
+  margin-inline: auto;
+}
+.reviews-heading {grid-area:heading; text-align:right}
+.reviews-heading h2 {font-size:clamp(54px, 6.25vw, 98px); line-height:.94}
+.reviews-heading p {max-width:28ch; margin:22px 0 0 auto; color:var(--secondary); font-size:clamp(16px,1.3vw,20px); line-height:1.55}
+.community-reviews-link {display:inline-flex; align-items:center; gap:5px; min-height:44px; margin-top:7px; color:var(--action); font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.feedback-strips {grid-area:strips; min-width:0}
+.feedback-strip {min-width:0; padding:8px 0 20px}
+.feedback-strip + .feedback-strip {border-top:1px solid var(--hairline)}
+.feedback-toolbar, .feedback-navigation, .feedback-byline {display:flex; align-items:center}
+.feedback-toolbar {justify-content:space-between; gap:8px; margin-bottom:5px}
+.feedback-toolbar h3 {margin:0; font:580 15px/1.3 var(--body); color:var(--action)}
+.feedback-navigation {gap:0; margin-right:-9px}
+.feedback-navigation span {margin-right:9px; font:450 13px/1 var(--body); font-variant-numeric:tabular-nums; color:var(--secondary)}
+.feedback-navigation button {width:44px; height:44px; display:grid; place-items:center; border-radius:50%}
+.feedback-navigation button:is(:hover,:focus-visible) {background:#d9e5ee}
+.feedback-track {
+  display:grid; grid-auto-flow:column; grid-auto-columns:100%; align-items:start;
+  overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory;
+  scrollbar-width:none; border-radius:2px;
+}
+.feedback-track::-webkit-scrollbar {display:none}
+.feedback-track:focus-visible {outline:2px solid var(--action); outline-offset:3px}
+.feedback-slide {min-width:0; scroll-snap-align:start; padding:3px 4px 4px}
+.feedback-slide blockquote {margin:0; max-width:36ch; font:400 clamp(23px, 2.1vw, 33px)/1.19 Georgia,'Times New Roman',serif; letter-spacing:-.025em; text-wrap:pretty}
+.feedback-byline {gap:11px; margin-top:15px; line-height:1.25}
+.feedback-byline img {width:40px; height:40px; border-radius:50%; flex-shrink:0; object-fit:cover}
+.feedback-byline a {font-weight:620; font-size:14px}
+.feedback-byline a span {color:var(--action)}
+.feedback-byline small {display:block; color:var(--secondary); font:400 13px/1.4 var(--body); margin-top:2px}
+.feedback-byline a:hover {text-decoration:underline; text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .feedback-track {scroll-behavior:smooth}
+}
+@media (max-width:760px) {
+  .reviews {padding-inline:clamp(18px,5.5vw,36px)}
+  .reviews-layout {grid-template-columns:1fr; grid-template-areas:"heading" "strips"; gap:24px; max-width:540px}
+  .reviews-heading {text-align:left}
+  .reviews-heading h2 {font-size:clamp(45px,9vw,66px)}
+  .reviews-heading p {max-width:36ch; margin:12px 0 0}
+  .feedback-strip {padding-bottom:18px}
+  .feedback-byline {margin-top:12px}
+}

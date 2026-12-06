@@ -1,0 +1,6 @@
+:root {
+  --surface: #f3efe5;
+  --space: 1rem;
+}
+.thumbnail { display: inline-flex; }
+.colour { background: var(--surface); padding: var(--space); }
