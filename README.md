@@ -9,7 +9,7 @@ npm ci
 npm run dev -- --port 4186 --strictPort
 ```
 
-Open [the local portfolio](http://127.0.0.1:4186/). Run `npm run check` for asset and link integrity, TypeScript and ESLint. Run `npm run build` for the static output in `build/`.
+Open [the local portfolio](http://127.0.0.1:4186/). Run `npm run check` for asset and link integrity, TypeScript and ESLint. Run `npm run build` to refresh `dist/`, the tracked directory used by static hosting. Run `npm run preview` to inspect that build locally.
 
 ## Source guide
 

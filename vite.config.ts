@@ -7,5 +7,5 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {alias: {'@': path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src')}},
-  build: {outDir: 'build', assetsInlineLimit: 0},
+  build: {outDir: 'dist', assetsInlineLimit: 0},
 });
