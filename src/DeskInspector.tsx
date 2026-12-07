@@ -32,14 +32,13 @@ const housingViews = [
 
 type Capture = typeof verbaScreens[keyof typeof verbaScreens] | typeof deskObjects.server.capture;
 
-function ProductCapture({capture, showLinkText = false}: {capture: Capture; showLinkText?: boolean}) {
+function ProductCapture({capture}: {capture: Capture}) {
   return <a className="media-inspector__full-image" href={capture.src} target="_blank" rel="noreferrer"
     aria-label={`View full size – ${capture.label} screenshot (opens in a new tab)`} aria-description={capture.alt}>
     <picture className="media-inspector__capture">
       <source media="(max-width: 649px)" srcSet={capture.compact.src} width={capture.compact.width} height={capture.compact.height}/>
       <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height}/>
     </picture>
-    {showLinkText && <span className="media-inspector__enlarge">View full size <span aria-hidden="true">↗</span></span>}
   </a>;
 }
 
@@ -102,7 +101,7 @@ export function DeskInspector({object, className, children, label}: Props) {
               <VerbaViews/>
             ) : (
               <figure className="media-inspector__product">
-                <ProductCapture capture={deskObjects.server.capture} showLinkText/>
+                <ProductCapture capture={deskObjects.server.capture}/>
                 <figcaption>{deskObjects.server.evidence}</figcaption>
               </figure>
             )}

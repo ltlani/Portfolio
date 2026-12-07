@@ -226,19 +226,7 @@
 
 .media-inspector__full-image {
   display: grid;
-  gap: .45rem;
-  color: var(--inspector-action);
-  text-decoration: none;
   cursor: zoom-in;
-}
-.media-inspector__enlarge {
-  justify-self: end;
-  font-size: .79rem;
-  line-height: 1.4;
-}
-.media-inspector__full-image:hover .media-inspector__enlarge {
-  text-decoration: underline;
-  text-underline-offset: .2em;
 }
 .media-inspector__capture {
   display: block;
@@ -263,37 +251,32 @@
   height: 100%;
   object-fit: contain;
 }
-@media (min-width: 650px) {
-  .media-inspector[data-object="server"] {
-    width: min(64rem, 135svh, calc(100vw - 3rem));
-  }
-}
 @media (max-width: 649px) {
   .media-inspector__tabs { column-gap: 1rem; }
 }
 
-.media-inspector[data-object="screen"] {
+.media-inspector:is([data-object="screen"], [data-object="server"]) {
   width: min(50rem, 97svh, calc(100vw - 2rem));
 }
-.media-inspector[data-object="screen"] .media-inspector__content {
+.media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__content {
   gap: clamp(.55rem, 1.5svh, 1rem);
   padding: clamp(1.6rem, 3.8svh, 2.25rem) clamp(1rem, 3vw, 2rem) clamp(1.25rem, 3svh, 1.75rem);
 }
-.media-inspector[data-object="screen"] .media-inspector__title {
+.media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__title {
   font-size: clamp(2rem, 5svh, 2.6rem);
 }
 .media-inspector__screens { min-width: 0; }
 .media-inspector__screens .media-inspector__tabs { margin-top: 0; }
 .media-inspector__screens .media-inspector__capture { margin-top: .2rem; }
-.media-inspector[data-object="screen"] .media-inspector__copy p { line-height: 1.47; }
-.media-inspector[data-object="screen"] .media-inspector__link { margin-top: .5rem; }
+.media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__copy p { line-height: 1.47; }
+.media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__link { margin-top: .5rem; }
 
 /* Short landscape screens can keep the image wide by moving the introduction beside it. */
 @media (min-width: 460px) and (max-height: 525px) and (orientation: landscape) {
-  .media-inspector[data-object="screen"] {
+  .media-inspector:is([data-object="screen"], [data-object="server"]) {
     width: min(52rem, calc(100vw - 2rem));
   }
-  .media-inspector[data-object="screen"] .media-inspector__content {
+  .media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__content {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-areas: 'media title' 'media copy';
     align-content: center;
@@ -301,7 +284,7 @@
     row-gap: .5rem;
     padding-block: 1.7rem 1.2rem;
   }
-  .media-inspector__screens { grid-area: media; align-self: center; }
-  .media-inspector[data-object="screen"] .media-inspector__title { grid-area: title; align-self: end; }
-  .media-inspector[data-object="screen"] .media-inspector__copy { grid-area: copy; align-self: start; }
+  .media-inspector__screens, .media-inspector__product { grid-area: media; align-self: center; }
+  .media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__title { grid-area: title; align-self: end; }
+  .media-inspector:is([data-object="screen"], [data-object="server"]) .media-inspector__copy { grid-area: copy; align-self: start; }
 }
